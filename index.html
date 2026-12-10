@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="color-scheme" content="light" />
   <title>Dashboard Produktivitas Kekayaan Intelektual (KI) BRIN</title>
-  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
   <style>
     :root, html.light {
       color-scheme: light;
@@ -45,6 +45,34 @@
     .sc-tint-muted { background: color-mix(in srgb, var(--muted-foreground) 14%, var(--card)); }
     .sc-tint-warning { background: color-mix(in srgb, var(--warning) 13%, var(--card)); }
     .sc-tint-success { background: color-mix(in srgb, var(--success) 12%, var(--card)); }
+    .filter-box {
+      background: #dbeafe;
+      border: 1px solid #93c5fd;
+      border-radius: 0.75rem;
+      padding: 0.75rem;
+    }
+    .filter-field {
+      background: #ffffff;
+      border: 1px solid #bfdbfe;
+      border-radius: 0.5rem;
+      padding: 0.5rem 0.625rem;
+      transition: background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .filter-field.is-active {
+      background: #bfdbfe;
+      border: 1.5px solid #1d4ed8;
+      box-shadow: 0 0 0 2px rgba(29, 78, 216, 0.18);
+    }
+    .filter-field.is-active > label {
+      color: #1e3a8a;
+      font-weight: 700;
+    }
+    .filter-field.is-active > select {
+      background: #ffffff;
+      border-color: #2563eb;
+      color: #1e3a8a;
+      font-weight: 700;
+    }
   </style>
 </head>
 <body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-4 md:p-6">
@@ -110,10 +138,10 @@
         </div>
 
         <div class="flex flex-wrap items-center gap-2 self-start lg:self-center">
-          <button id="globalSyncBadge" type="button" title="Status sinkronisasi realtime ke Google Sheets db_dashboard (klik untuk pengaturan Endpoint)" class="inline-flex items-center gap-1.5 text-xs px-2.5 py-2 rounded-lg border border-blue-200 bg-blue-50 text-blue-700 font-medium cursor-pointer hover:border-[var(--primary)] transition">
+          <span id="globalSyncBadge" title="Status sinkronisasi realtime ke Google Sheets" class="inline-flex items-center gap-1.5 text-xs px-2.5 py-2 rounded-lg border border-blue-200 bg-blue-50 text-blue-700 font-medium select-none">
             <span id="globalSyncDot" class="w-2 h-2 rounded-full bg-blue-500 animate-pulse"></span>
             <span id="globalSyncText">Menghubungkan Live db_dashboard...</span>
-          </button>
+          </span>
           <select id="autoSyncSelect" title="Interval Auto-Sync Realtime" class="text-xs px-2 py-2 rounded-lg bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)] cursor-pointer">
             <option value="15000">Auto-Sync: 15 dtk</option>
             <option value="30000" selected>Auto-Sync: 30 dtk</option>
@@ -136,8 +164,8 @@
       </div>
 
       <!-- Primary Filter Controls -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5 pt-3 border-t border-[var(--border)]">
-        <div class="flex flex-col gap-1">
+      <div id="primaryFilterBox" class="filter-box grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5">
+        <div id="wrapFilterYear" class="filter-field flex flex-col gap-1">
           <label for="filterYear" class="text-xs text-[var(--muted-foreground)] font-medium">Tahun Pendaftaran</label>
           <select id="filterYear" class="text-xs px-2.5 py-2 rounded-lg bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]">
             <option value="ALL">Semua Tahun (1989–2026)</option>
@@ -156,7 +184,7 @@
           </select>
         </div>
 
-        <div class="flex flex-col gap-1">
+        <div id="wrapFilterJenis" class="filter-field flex flex-col gap-1">
           <label for="filterJenis" class="text-xs text-[var(--muted-foreground)] font-medium">Jenis KI</label>
           <select id="filterJenis" class="text-xs px-2.5 py-2 rounded-lg bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]">
             <option value="ALL">Semua Jenis KI</option>
@@ -170,7 +198,7 @@
           </select>
         </div>
 
-        <div class="flex flex-col gap-1">
+        <div id="wrapFilterPemegang" class="filter-field flex flex-col gap-1">
           <label for="filterPemegang" class="text-xs text-[var(--muted-foreground)] font-medium">Pemegang / Entitas</label>
           <select id="filterPemegang" class="text-xs px-2.5 py-2 rounded-lg bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]">
             <option value="ALL">Semua Pemegang</option>
@@ -184,14 +212,14 @@
           </select>
         </div>
 
-        <div class="flex flex-col gap-1">
+        <div id="wrapFilterStatus" class="filter-field flex flex-col gap-1">
           <label for="filterStatus" class="text-xs text-[var(--muted-foreground)] font-medium">Status KI</label>
           <select id="filterStatus" class="text-xs px-2.5 py-2 rounded-lg bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]">
             <option value="ALL">Semua Status</option>
           </select>
         </div>
 
-        <div class="flex flex-col gap-1 sm:col-span-2 lg:col-span-1">
+        <div id="wrapFilterSatker" class="filter-field flex flex-col gap-1 sm:col-span-2 lg:col-span-1">
           <label for="filterSatker" class="text-xs text-[var(--muted-foreground)] font-medium">Pusat Riset / Satker</label>
           <select id="filterSatker" class="text-xs px-2.5 py-2 rounded-lg bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]">
             <option value="ALL">Semua Pusat Riset / Satker</option>
@@ -200,7 +228,7 @@
       </div>
 
       <!-- Conditional Patent-Only Filters (Only visible when Paten / Paten Biasa / Paten Sederhana is selected) -->
-      <div id="patentFilterStrip" class="hidden rounded-lg border border-[var(--primary)]/35 bg-[var(--background)] p-3 space-y-2.5">
+      <div id="patentFilterStrip" class="hidden rounded-xl border border-blue-200 bg-blue-50/55 p-3 space-y-2.5">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div class="flex items-center gap-2 text-xs">
             <span class="px-2 py-0.5 rounded bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold">Khusus Paten</span>
@@ -210,14 +238,14 @@
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-          <div id="wrapBidang" class="flex flex-col gap-1">
+          <div id="wrapBidang" class="filter-field flex flex-col gap-1">
             <label for="filterBidang" class="text-xs text-[var(--muted-foreground)] font-medium">Bidang Teknologi (Kolom K)</label>
             <select id="filterBidang" class="text-xs px-2.5 py-2 rounded-lg bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]">
               <option value="ALL">Semua Bidang Teknologi</option>
             </select>
           </div>
 
-          <div id="wrapKategori" class="flex flex-col gap-1">
+          <div id="wrapKategori" class="filter-field flex flex-col gap-1">
             <label for="filterKategori" class="text-xs text-[var(--muted-foreground)] font-medium">Kategori Teknologi (Kolom L)</label>
             <select id="filterKategori" class="text-xs px-2.5 py-2 rounded-lg bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]">
               <option value="ALL">Semua Kategori</option>
@@ -259,9 +287,12 @@
       <!-- BARIS SCORECARD 1 (AWAL): Jumlah Setiap Jenis KI (1 Jenis KI = 1 Scorecard) -->
       <div class="space-y-2">
         <div class="flex flex-wrap items-center justify-between gap-2">
-          <h2 class="text-xs font-semibold uppercase tracking-wide text-[var(--muted-foreground)]">
-            Portofolio per Jenis KI
-          </h2>
+          <div>
+            <h2 class="text-xs font-semibold uppercase tracking-wide text-[var(--muted-foreground)]">
+              Portofolio per Jenis KI
+            </h2>
+            <p class="active-filter-caption text-[11px] text-[var(--muted-foreground)] mt-0.5" data-filter-scope="main"></p>
+          </div>
           <span id="typeCardsHint" class="text-xs text-[var(--muted-foreground)]">Klik kartu untuk memfilter jenis KI (filter Paten akan membuka Kategori &amp; Bidang)</span>
         </div>
 
@@ -321,6 +352,7 @@
               Data Granted (Tanggal Masuk Sertifikat)
             </h2>
             <p id="ovGrantedYearInfo" class="text-[11px] text-[var(--muted-foreground)] mt-0.5"></p>
+            <p class="active-filter-caption text-[11px] text-[var(--muted-foreground)] mt-0.5" data-filter-scope="granted-overview"></p>
           </div>
           <button id="btnJumpToGrantedTab" type="button" class="text-xs font-medium text-[var(--primary)] hover:underline cursor-pointer">
             Lihat Grafik &amp; DataTable Granted &rarr;
@@ -378,9 +410,12 @@
 
       <!-- BARIS SCORECARD 2 (BARIS TERPISAH): Ringkasan Produktivitas & Status KI -->
       <div class="space-y-2">
-        <h2 class="text-xs font-semibold uppercase tracking-wide text-[var(--muted-foreground)]">
-          Ringkasan Kinerja &amp; Status KI
-        </h2>
+        <div>
+          <h2 class="text-xs font-semibold uppercase tracking-wide text-[var(--muted-foreground)]">
+            Ringkasan Kinerja &amp; Status KI
+          </h2>
+          <p class="active-filter-caption text-[11px] text-[var(--muted-foreground)] mt-0.5" data-filter-scope="main"></p>
+        </div>
 
         <div id="summaryCardsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5">
           <div class="sc-tint-gray border border-[var(--border)] rounded-xl p-4 space-y-1.5">
@@ -438,6 +473,7 @@
             <div>
               <h2 id="trendTitle" class="text-sm font-semibold">Tren Pengajuan KI Tahunan (2017–2026)</h2>
               <p id="trendSubtitle" class="text-xs text-[var(--muted-foreground)]">Pilih tahun tertentu atau klik batang tahun untuk beralih ke grafik bulanan</p>
+              <p class="active-filter-caption text-[11px] text-[var(--muted-foreground)] mt-0.5" data-filter-scope="main"></p>
             </div>
             <div class="flex flex-wrap items-center gap-2 text-xs">
               <button id="btnBackToYearly" type="button" class="hidden items-center gap-1 px-2.5 py-1 rounded-md border border-[var(--primary)] text-[var(--primary)] hover:bg-[var(--primary)] hover:text-[var(--primary-foreground)] transition cursor-pointer font-medium">
@@ -467,6 +503,7 @@
             <div>
               <h2 id="donutTitle" class="text-sm font-semibold">Komposisi Jenis KI</h2>
               <p id="donutSub" class="text-xs text-[var(--muted-foreground)]">Klik segmen atau baris di bawah untuk memfilter jenis KI</p>
+              <p class="active-filter-caption text-[11px] text-[var(--muted-foreground)] mt-0.5" data-filter-scope="main"></p>
             </div>
             <button id="btnExportDonut" type="button" title="Export piechart ke JPEG" class="inline-flex items-center gap-1 px-2 py-1 rounded-md border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] hover:text-[var(--primary)] transition cursor-pointer text-xs font-medium shrink-0">
               <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
@@ -495,6 +532,7 @@
             <div>
               <h2 class="text-sm font-semibold">Distribusi Pemegang &amp; Status</h2>
               <p class="text-xs text-[var(--muted-foreground)]">Klik batang untuk filter instan</p>
+              <p class="active-filter-caption text-[11px] text-[var(--muted-foreground)] mt-0.5" data-filter-scope="main"></p>
             </div>
             <div class="flex flex-wrap items-center gap-2">
               <div class="inline-flex rounded-lg border border-[var(--border)] p-0.5 bg-[var(--background)] text-xs">
@@ -518,6 +556,7 @@
             <div>
               <h2 id="rankingTitle" class="text-sm font-semibold">Top 10 Satuan Kerja Produktif</h2>
               <p id="rankingSub" class="text-xs text-[var(--muted-foreground)]">Klik batang untuk memfilter seluruh dashboard ke satuan kerja terkait</p>
+              <p class="active-filter-caption text-[11px] text-[var(--muted-foreground)] mt-0.5" data-filter-scope="main"></p>
             </div>
             <div class="flex flex-wrap items-center gap-2">
               <div class="inline-flex flex-wrap rounded-lg border border-[var(--border)] p-0.5 bg-[var(--background)] text-xs">
@@ -539,9 +578,12 @@
       <!-- BARIS SCORECARD 3: Monitoring Khusus Paten (Dicabut / Ditarik Kembali & Habis Masa Pelindungan) -->
       <div id="patentScorecardRow" class="space-y-2">
         <div class="flex flex-wrap items-center justify-between gap-2">
-          <h2 class="text-xs font-semibold uppercase tracking-wide text-[var(--muted-foreground)]">
-            Monitoring Khusus Paten: Dicabut / Ditarik Kembali &amp; Jatuh Tempo Pelindungan
-          </h2>
+          <div>
+            <h2 class="text-xs font-semibold uppercase tracking-wide text-[var(--muted-foreground)]">
+              Monitoring Khusus Paten: Dicabut / Ditarik Kembali &amp; Jatuh Tempo Pelindungan
+            </h2>
+            <p class="active-filter-caption text-[11px] text-[var(--muted-foreground)] mt-0.5" data-filter-scope="main"></p>
+          </div>
           <span id="kpiPatRevokedSummary" class="text-xs text-[var(--muted-foreground)]"></span>
         </div>
 
@@ -648,17 +690,13 @@
               <h2 id="mainTableTitle" class="text-sm font-semibold">DataTable Portofolio KI</h2>
               <span id="liveStatusBadge" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-medium border border-slate-200 bg-slate-50 text-slate-600">Menunggu Filter</span>
             </div>
-            <p class="text-xs text-[var(--muted-foreground)] mt-0.5">Mengambil data langsung dari Google Sheets <code class="px-1 py-0.5 rounded bg-slate-100 text-[11px]">db_dashboard</code> setelah memilih <strong>Tahun Pendaftaran</strong> &amp; <strong>Pusat Riset / Satker</strong> &middot; Klik baris untuk rincian lengkap</p>
+            <p class="text-xs text-[var(--muted-foreground)] mt-0.5">Mengambil data secara real-time setelah memilih <strong>Tahun Pendaftaran</strong> &amp; <strong>Pusat Riset / Satker</strong> &middot; Klik baris untuk rincian lengkap</p>
           </div>
           <div class="flex flex-wrap items-center gap-2">
             <input id="tableSearch" type="search" placeholder="Cari judul, no. daftar, inventor, satker, bidang..." class="text-xs px-3 py-2 rounded-lg bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] w-full sm:w-64 focus:outline-none focus:ring-2 focus:ring-[var(--primary)] disabled:opacity-50 disabled:cursor-not-allowed" />
             <button id="btnRefreshLive" type="button" title="Muat ulang data live dari Google Sheets" class="inline-flex items-center gap-1 px-2.5 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] hover:text-[var(--primary)] transition cursor-pointer text-xs font-medium shrink-0 disabled:opacity-40 disabled:cursor-not-allowed">
               <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
               Refresh
-            </button>
-            <button id="btnConfigLive" type="button" title="Konfigurasi URL Google Apps Script (opsional jika sheet Private)" class="inline-flex items-center gap-1 px-2.5 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] hover:text-[var(--primary)] transition cursor-pointer text-xs font-medium shrink-0">
-              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.09a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.09a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
-              Endpoint
             </button>
             <button id="btnExportMainCsv" type="button" title="Export DataTable ke CSV" class="inline-flex items-center gap-1 px-2.5 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] hover:text-[var(--primary)] transition cursor-pointer text-xs font-medium shrink-0 disabled:opacity-40 disabled:cursor-not-allowed">
               <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
@@ -705,6 +743,7 @@
               <span id="grantedTabBadge" class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-medium border border-emerald-200 bg-emerald-50 text-emerald-700">Sheet: granted_caput</span>
             </div>
             <p id="grantedFilterNote" class="text-xs text-[var(--muted-foreground)] mt-0.5">Mengikuti filter global Tahun (Tahun Capaian), Bulan (Tgl Masuk Sertifikat), Jenis KI, dan Pemegang/Instansi Pengusul.</p>
+            <p class="active-filter-caption text-[11px] text-[var(--muted-foreground)] mt-0.5" data-filter-scope="granted-tab"></p>
           </div>
         </div>
 
@@ -764,6 +803,7 @@
             <div>
               <h2 id="grantedTrendTitle" class="text-sm font-semibold">Tren Sertifikat Granted Tahunan</h2>
               <p id="grantedTrendSubtitle" class="text-xs text-[var(--muted-foreground)]">Klasifikasi tahun berdasarkan Tahun Capaian · Klik batang tahun untuk drill-down bulanan</p>
+              <p class="active-filter-caption text-[11px] text-[var(--muted-foreground)] mt-0.5" data-filter-scope="granted-tab"></p>
             </div>
             <div class="flex items-center gap-2">
               <button id="grantedBackToYearly" type="button" class="hidden text-xs px-2.5 py-1 rounded-md bg-[var(--primary)]/10 text-[var(--primary)] hover:bg-[var(--primary)]/20 font-medium cursor-pointer">
@@ -793,6 +833,7 @@
             <div>
               <h2 id="grantedRightTitle" class="text-sm font-semibold">Komposisi Jenis KI Granted</h2>
               <p id="grantedRightSub" class="text-xs text-[var(--muted-foreground)]">Klik segmen/bar untuk memfilter data</p>
+              <p class="active-filter-caption text-[11px] text-[var(--muted-foreground)] mt-0.5" data-filter-scope="granted-tab"></p>
             </div>
             <div class="flex items-center gap-1.5">
               <div class="inline-flex rounded-lg border border-[var(--border)] p-0.5 bg-[var(--background)] text-xs">
@@ -874,6 +915,7 @@
         <div>
           <h2 class="text-sm font-semibold">Data Status KI</h2>
           <p class="text-xs text-[var(--muted-foreground)]">Seluruh angka pada fase di bawah terhitung dinamis dari dataset terfilter</p>
+          <p class="active-filter-caption text-[11px] text-[var(--muted-foreground)] mt-0.5" data-filter-scope="main"></p>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
@@ -921,6 +963,7 @@
           <div>
             <h2 class="text-sm font-semibold">Analisis Khusus Paten: Dicabut (Penghapusan) vs Ditarik Kembali / Ditolak</h2>
             <p class="text-xs text-[var(--muted-foreground)]">Mengikuti seluruh filter global aktif (tahun daftar, pemegang, bidang, kategori, satuan kerja)</p>
+            <p class="active-filter-caption text-[11px] text-[var(--muted-foreground)] mt-0.5" data-filter-scope="main"></p>
           </div>
           <span id="pipeRevTotalBadge" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-[var(--error)]/15 text-[var(--error)]">0 Data Paten</span>
         </div>
@@ -945,6 +988,7 @@
           <div>
             <h2 class="text-sm font-semibold">Top 15 Satuan Kerja Produktif (Dinamis)</h2>
             <p class="text-xs text-[var(--muted-foreground)]">Klik baris satuan kerja untuk memfilter seluruh dashboard</p>
+            <p class="active-filter-caption text-[11px] text-[var(--muted-foreground)] mt-0.5" data-filter-scope="main"></p>
           </div>
           <div class="overflow-x-auto border border-[var(--border)] rounded-lg">
             <table class="w-full text-xs text-left border-collapse">
@@ -967,6 +1011,7 @@
             <div>
               <h2 class="text-sm font-semibold">Top 20 Bidang Teknologi Paten</h2>
               <p class="text-xs text-[var(--muted-foreground)]">Mengikuti filter aktif &middot; Klik baris untuk memfilter Paten per bidang teknologi</p>
+              <p class="active-filter-caption text-[11px] text-[var(--muted-foreground)] mt-0.5" data-filter-scope="main"></p>
             </div>
             <div id="bidangBarsTab" class="space-y-2 text-xs"></div>
           </div>
@@ -975,6 +1020,7 @@
             <div>
               <h2 class="text-sm font-semibold">Top 20 Kategori Paten</h2>
               <p class="text-xs text-[var(--muted-foreground)]">Mengikuti filter aktif &middot; Klik baris untuk memfilter Paten per kategori</p>
+              <p class="active-filter-caption text-[11px] text-[var(--muted-foreground)] mt-0.5" data-filter-scope="main"></p>
             </div>
             <div id="kategoriBarsTab" class="space-y-2 text-xs"></div>
           </div>
@@ -1036,7 +1082,7 @@
     </section>
 
     <footer class="pt-3 border-t border-[var(--border)] flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--muted-foreground)]">
-      <span id="footerSourceSpan">Sumber: Google Sheets &ldquo;db_dashboard&rdquo; (<span id="footerTotalCount">7.962</span> Data Aktual)</span>
+      <span id="footerSourceSpan">Web Apps Dashboard ini dikembangkan oleh Tim Direktorat Manajemen Kekayaan Intelektual BRIN</span>
       <span>&copy; Direktorat Manajemen Kekayaan Intelektual - Badan Riset dan Inovasi Nasional</span>
     </footer>
 
@@ -1621,10 +1667,7 @@ async function requestAppsScriptPayload(reqUrl, timeoutMs = 20000) {
     }
   }
   try {
-    const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
-    const tId = ctrl ? setTimeout(() => ctrl.abort(), timeoutMs) : null;
-    const res = await fetch(reqUrl, { method: 'GET', mode: 'cors', ...(ctrl ? { signal: ctrl.signal } : {}) });
-    if (tId) clearTimeout(tId);
+    const res = await fetch(reqUrl, { method: 'GET', mode: 'cors' });
     if (res.ok) return await res.json();
   } catch (e) {}
   return await jsonpRequest(reqUrl, timeoutMs);
@@ -1889,7 +1932,7 @@ function updateGlobalSyncUi(mode, msg) {
     fallback: { btn: 'border-amber-200 bg-amber-50 text-amber-800', dot: 'bg-amber-500' }
   };
   const st = styles[mode] || styles.syncing;
-  btn.className = `inline-flex items-center gap-1.5 text-xs px-2.5 py-2 rounded-lg border font-medium cursor-pointer hover:border-[var(--primary)] transition ${st.btn}`;
+  btn.className = `inline-flex items-center gap-1.5 text-xs px-2.5 py-2 rounded-lg border font-medium select-none ${st.btn}`;
   dot.className = `w-2 h-2 rounded-full ${st.dot}`;
   txt.textContent = msg;
 }
@@ -1962,7 +2005,7 @@ async function syncDashboardLive(forceReRender = false) {
         : '-';
       updateGlobalSyncUi('fallback', `Live terganggu (pakai cache ${fmt(GLOBAL_TOTAL_ASSETS)} · ${timeLbl})`);
     } else {
-      updateGlobalSyncUi('fallback', `Mode Snapshot (${fmt(GLOBAL_TOTAL_ASSETS)}) · Atur Endpoint`);
+      updateGlobalSyncUi('fallback', `Mode Snapshot (${fmt(GLOBAL_TOTAL_ASSETS)})`);
     }
   }
 }
@@ -2279,6 +2322,30 @@ function syncControls() {
   document.getElementById('filterKategori').value = state.kategori;
   document.getElementById('tableSearch').value = state.search;
 
+  // Highlight active filter columns distinctly
+  [
+    ['wrapFilterYear', state.year !== 'ALL'],
+    ['wrapFilterJenis', state.jenis !== 'ALL'],
+    ['wrapFilterPemegang', state.pemegang !== 'ALL'],
+    ['wrapFilterStatus', state.status !== 'ALL'],
+    ['wrapFilterSatker', state.satker !== 'ALL'],
+    ['wrapBidang', state.bidang !== 'ALL'],
+    ['wrapKategori', state.kategori !== 'ALL']
+  ].forEach(([wrapId, isAct]) => {
+    const el = document.getElementById(wrapId);
+    if (el) el.classList.toggle('is-active', Boolean(isAct));
+  });
+  const grTfEl = document.getElementById('grantedTypeFilter');
+  if (grTfEl) {
+    const grAct = state.grantedTypeFilter !== 'ALL';
+    grTfEl.classList.toggle('border-blue-500', grAct);
+    grTfEl.classList.toggle('bg-blue-50', grAct);
+    grTfEl.classList.toggle('text-blue-900', grAct);
+    grTfEl.classList.toggle('font-semibold', grAct);
+    grTfEl.classList.toggle('ring-2', grAct);
+    grTfEl.classList.toggle('ring-blue-200', grAct);
+  }
+
   // Toggle scorecard "Permohonan Paten" for ALL or Paten/Biasa/Sederhana; "KI Non-Paten" ONLY for ALL
   const showSummaryPaten = state.jenis === 'ALL' || isPatenJenis(state.jenis);
   const showSummaryNonPaten = state.jenis === 'ALL';
@@ -2358,6 +2425,8 @@ function syncControls() {
   if (state.satker !== 'ALL') pills.push({ k: 'satker', label: `Pusat Riset / Satker: ${state.satker}` });
   if (state.search.trim()) pills.push({ k: 'search', label: `Cari: "${state.search.trim()}"` });
 
+  updateSectionFilterCaptions();
+
   const bar = document.getElementById('activeFilterBar');
   const container = document.getElementById('activePills');
   if (!pills.length) {
@@ -2384,6 +2453,38 @@ function syncControls() {
       };
     });
   }
+}
+
+function getActiveFilterSummaryParts(scope) {
+  const parts = [];
+  if (state.year !== 'ALL') parts.push(`Tahun: ${state.year === 'PRE2017' ? '< 2017' : state.year}`);
+  if (state.month !== 'ALL') parts.push(`Bulan: ${MONTH_FULL[+state.month - 1] || state.month}`);
+  if (state.jenis !== 'ALL') parts.push(`Jenis KI: ${state.jenis}`);
+  if (state.pemegang !== 'ALL') parts.push(`Pemegang: ${state.pemegang}`);
+  if (scope === 'granted-tab' && state.grantedTypeFilter !== 'ALL') {
+    parts.push(`Jenis Granted: ${state.grantedTypeFilter}`);
+  }
+  if (scope === 'main') {
+    if (state.status !== 'ALL') parts.push(`Status: ${state.status}`);
+    if (state.bidang !== 'ALL') parts.push(`Bidang Teknologi: ${state.bidang}`);
+    if (state.kategori !== 'ALL') parts.push(`Kategori: ${state.kategori}`);
+    if (state.satker !== 'ALL') parts.push(`Pusat Riset / Satker: ${state.satker}`);
+  }
+  return parts;
+}
+
+function updateSectionFilterCaptions() {
+  document.querySelectorAll('.active-filter-caption').forEach(el => {
+    const scope = el.getAttribute('data-filter-scope') || 'main';
+    const parts = getActiveFilterSummaryParts(scope);
+    if (parts.length) {
+      el.className = 'active-filter-caption inline-block text-[11px] font-medium text-blue-800 bg-blue-50 border border-blue-200 rounded px-2 py-0.5 mt-1';
+      el.textContent = `Data ditampilkan berdasarkan filter aktif: ${parts.join(' · ')}`;
+    } else {
+      el.className = 'active-filter-caption text-[11px] text-[var(--muted-foreground)] mt-0.5';
+      el.textContent = 'Data ditampilkan berdasarkan: Semua data (tanpa filter aktif)';
+    }
+  });
 }
 
 function renderAll() {
@@ -2425,8 +2526,6 @@ function renderAll() {
   // Row 2 Scorecards: Existing Summary KPIs
   document.getElementById('kpiTotalKI').textContent = fmt(total);
   document.getElementById('kpiTotalSub').textContent = `${pct(total, GLOBAL_TOTAL_ASSETS)} dari seluruh ${fmt(GLOBAL_TOTAL_ASSETS)} aset`;
-  const footerCountEl = document.getElementById('footerTotalCount');
-  if (footerCountEl) footerCountEl.textContent = fmt(GLOBAL_TOTAL_ASSETS);
   document.getElementById('kpiPaten').textContent = fmt(paten);
   document.getElementById('kpiPatenSub').textContent = `Biasa: ${fmt(patBiasa)} | Sederhana: ${fmt(patSed)}`;
   document.getElementById('kpiGranted').textContent = fmt(granted);
@@ -3349,17 +3448,13 @@ function renderTable(forceRefresh = false) {
         <div class="max-w-lg mx-auto space-y-2.5 text-xs">
           <div class="font-semibold text-red-700">Gagal memuat data live dari Google Sheets (<code class="px-1 rounded bg-red-50">db_dashboard</code>)</div>
           <p class="text-[var(--muted-foreground)]">${escHtml(liveState.error)}</p>
-          <p class="text-[11px] text-[var(--muted-foreground)]">Pastikan akses Spreadsheet diset ke <em>Anyone with the link can view</em> (untuk mode GViz langsung) atau pasang <strong>Apps Script Web App</strong> melalui tombol <strong>Endpoint</strong>.</p>
           <div class="flex flex-wrap justify-center gap-2 pt-1">
             <button id="btnInlineRetryLive" type="button" class="px-3 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] font-medium cursor-pointer">Coba Lagi</button>
-            <button id="btnInlineCfgLive" type="button" class="px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] font-medium cursor-pointer hover:border-[var(--primary)]">Atur Endpoint Apps Script</button>
           </div>
         </div>
       </td></tr>`;
       const rBtn = document.getElementById('btnInlineRetryLive');
       if (rBtn) rBtn.onclick = () => { syncDashboardLive(true); renderTable(true); };
-      const cBtn = document.getElementById('btnInlineCfgLive');
-      if (cBtn) cBtn.onclick = openLiveConfigModal;
       document.getElementById('tableCountInfo').textContent = 'Gagal memuat data live';
       document.getElementById('pageIndicator').textContent = 'Hal -';
       document.getElementById('prevPage').disabled = true;
@@ -4551,10 +4646,21 @@ function renderGrantedSection() {
     card.classList.toggle('ring-2', active);
     card.classList.toggle('ring-[var(--primary)]', active);
   });
+  const grTfEl2 = document.getElementById('grantedTypeFilter');
+  if (grTfEl2) {
+    const grAct2 = state.grantedTypeFilter !== 'ALL';
+    grTfEl2.classList.toggle('border-blue-500', grAct2);
+    grTfEl2.classList.toggle('bg-blue-50', grAct2);
+    grTfEl2.classList.toggle('text-blue-900', grAct2);
+    grTfEl2.classList.toggle('font-semibold', grAct2);
+    grTfEl2.classList.toggle('ring-2', grAct2);
+    grTfEl2.classList.toggle('ring-blue-200', grAct2);
+  }
 
   renderGrantedTrend();
   renderGrantedRightChart(filteredRows, tot, pb, ps, di, pvt);
   renderGrantedTable(filteredRows);
+  updateSectionFilterCaptions();
 }
 
 function renderGrantedTrend() {
@@ -5020,7 +5126,6 @@ function closeLiveConfigModalFn() {
   m.classList.remove('flex');
 }
 
-document.getElementById('globalSyncBadge').onclick = openLiveConfigModal;
 document.getElementById('btnSyncNow').onclick = () => syncDashboardLive(true);
 document.getElementById('autoSyncSelect').onchange = e => {
   try { localStorage.setItem(AUTO_SYNC_STORAGE_KEY, e.target.value); } catch (err) {}
@@ -5042,7 +5147,6 @@ document.getElementById('btnRefreshLive').onclick = () => {
   syncDashboardLive(true);
   if (state.year !== 'ALL' && state.satker !== 'ALL' && !liveGlobalState.liveActive) renderTable(true);
 };
-document.getElementById('btnConfigLive').onclick = openLiveConfigModal;
 document.getElementById('closeLiveConfigModal').onclick = closeLiveConfigModalFn;
 document.getElementById('liveConfigModal').onclick = e => {
   if (e.target.id === 'liveConfigModal') closeLiveConfigModalFn();
